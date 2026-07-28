@@ -31,6 +31,10 @@
         var message = { source: "scs-youtube-player", type: type };
         Object.keys(extra || {}).forEach(function (key) { message[key] = extra[key]; });
         window.__scsPlayerState = message;
+        document.body.setAttribute("data-scs-type", type);
+        if (typeof message.currentTime !== "undefined") {
+          document.body.setAttribute("data-scs-current", String(message.currentTime));
+        }
         parent.postMessage(message, "*");
       }
 
