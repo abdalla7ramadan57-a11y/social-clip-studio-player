@@ -30,6 +30,7 @@
       function send(type, extra) {
         var message = { source: "scs-youtube-player", type: type };
         Object.keys(extra || {}).forEach(function (key) { message[key] = extra[key]; });
+        window.__scsPlayerState = message;
         parent.postMessage(message, "*");
       }
 
